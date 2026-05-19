@@ -1,0 +1,75 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-charcoal-950 font-sans text-metallic-200;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-heading uppercase tracking-wide;
+  }
+
+  ::selection {
+    @apply bg-safety-orange/40 text-metallic-100;
+  }
+}
+
+@layer components {
+  .section-eyebrow {
+    @apply font-sans text-sm font-semibold uppercase tracking-widest text-safety-orange;
+  }
+
+  .section-title {
+    @apply font-heading text-2xl font-bold uppercase tracking-wider text-metallic-100 md:text-3xl lg:text-4xl;
+  }
+}
+
+@layer utilities {
+  .pb-safe {
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  #site-header.header-scrolled {
+    @apply border-b border-metallic-400/10 bg-charcoal-950/95 shadow-lg backdrop-blur-md;
+  }
+
+  .marquee-running {
+    animation: marquee-scroll 55s linear infinite;
+    will-change: transform;
+  }
+
+  .marquee-paused {
+    animation: marquee-scroll 55s linear infinite;
+    animation-play-state: paused;
+    will-change: transform;
+  }
+}
+
+@keyframes marquee-scroll {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-running,
+  .marquee-paused {
+    animation: none;
+    transform: translate3d(0, 0, 0);
+    overflow-x: auto;
+    max-width: 100%;
+    padding-bottom: 0.5rem;
+  }
+}
